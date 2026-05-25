@@ -3,25 +3,123 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #060711;
+  --foreground: #e2e8f0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0f1d;
+}
+::-webkit-scrollbar-thumb {
+  background: #252c48;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
+
+/* Score ring animation */
+@keyframes scoreReveal {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Glass card */
+@layer components {
+  .glass-card {
+    @apply rounded-xl border border-white/[0.07] bg-white/[0.03] backdrop-blur-sm;
+  }
+
+  .pillar-card {
+    @apply rounded-xl border p-5 transition-all duration-200 hover:border-white/20;
+  }
+
+  .score-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150;
+  }
+
+  .nav-item-active {
+    @apply bg-geo-600/20 text-geo-400;
+  }
+
+  .nav-item-inactive {
+    @apply text-slate-400 hover:bg-white/[0.04] hover:text-slate-200;
+  }
+}
+
+/* Print styles */
+@media print {
+  /* Hide nav, toolbar, interactive elements */
+  nav, aside, .no-print, button, select, input, textarea {
+    display: none !important;
+  }
+
+  /* Preserve colours/backgrounds in print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Remove scroll constraints */
+  html, body, main, .report-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  /* Page breaks */
+  .report-section {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .report-section:last-child {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .no-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* A4 page sizing */
+  @page {
+    size: A4;
+    margin: 15mm 12mm;
   }
 }
